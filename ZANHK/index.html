@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAN HK investment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+   <style>
+            * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sustainability-green: #2d5a27; /* Green for sustainability/agriculture */
+            --growth-golden: #ffcc00; /* Golden yellow for pineapple/growth */
+            --trust-blue: #1a365d; /* Deep blue for trust/ocean */
+            --accent-blue: #2c5282; /* Lighter blue accent */
+            --light-green: #e9f5e7; /* Light green background */
+            --light-blue: #ebf8ff; /* Light blue background */
+            --vision-orange: #ff9500; /* Orange accent for vision */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Section A: Header with logo and title */
+        .section-a {
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 5px solid var(--growth-golden);
+            position: relative;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid var(--growth-golden);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 1px;
+        }
+
+        .section-a h1 {
+            font-family: 'Arial Black', 'Arial Bold', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--sustainability-green), var(--trust-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            flex-grow: 1;
+            margin: 0 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Section B: Sidebar Navigation */
+        .section-b {
+            position: fixed;
+            left: 0;
+            top: 120px;
+            width: 250px;
+            height: calc(100vh - 120px);
+            background: linear-gradient(to bottom, var(--trust-blue), var(--sustainability-green));
+            color: white;
+            padding: 30px 0;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-menu a::before {
+            content: '';
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .sidebar-menu a:hover::before {
+            left: 100%;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(255, 204, 0, 0.15);
+            border-left: 5px solid var(--growth-golden);
+            padding-left: 25px;
+            color: var(--growth-golden);
+        }
+
+        .sidebar-menu i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            color: var(--growth-golden);
+        }
+
+        /* Main content area */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px 40px;
+            max-width: calc(100% - 250px);
+        }
+
+        /* Section C: Hero Section */
+        .section-c {
+            background: linear-gradient(rgba(26, 54, 93, 0.85), rgba(45, 90, 39, 0.8)), url('https://images.unsplash.com/photo-1592210454359-9043f067919b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 60px;
+            border-radius: 10px;
+            margin-bottom: 60px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 3px solid var(--growth-golden);
+        }
+
+        .hero-headline {
+            font-family: 'Arial Black', 'Arial Bold', sans-serif;
+            font-weight: 900;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            line-height: 1.2;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            color: var(--growth-golden);
+        }
+
+        .hero-subheadline {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+            color: white;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--growth-golden), #ffd633);
+            color: var(--trust-blue);
+            font-weight: bold;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 2px solid transparent;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(45deg, #ffd633, var(--growth-golden));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            border-color: white;
+        }
+
+        /* Section D: About Us */
+        .section-d {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Arial Black', 'Arial Bold', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--sustainability-green), var(--trust-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sustainability-green), var(--growth-golden), var(--trust-blue));
+            border-radius: 2px;
+        }
+
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .about-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border: 3px solid var(--growth-golden);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(to right, var(--light-green), var(--light-blue));
+            border-left: 5px solid var(--trust-blue);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .highlight-title {
+            font-family: 'Arial Black', 'Arial Bold', sans-serif;
+            font-weight: 900;
+            color: var(--trust-blue);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .highlight-title::before {
+            content: '▸';
+            color: var(--growth-golden);
+        }
+
+        /* Core Focus Area Icons */
+        .core-focus {
+            margin: 50px 0;
+        }
+
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .icon-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--sustainability-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .icon-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sustainability-green), var(--growth-golden), var(--trust-blue));
+        }
+
+        .icon-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: var(--growth-golden);
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--light-blue), var(--light-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--trust-blue);
+            font-size: 2rem;
+            border: 3px solid var(--growth-golden);
+        }
+
+        .icon-title {
+            font-family: 'Arial Black', 'Arial Bold', sans-serif;
+            font-weight: 900;
+            color: var(--sustainability-green);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Mission, Vision and Values */
+        .mission-vision-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .mission, .vision, .values {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--trust-blue);
+        }
+
+        .mission {
+            background: linear-gradient(to bottom right, white, var(--light-blue));
+            border-top-color: var(--trust-blue);
+        }
+
+        .vision {
+            background: linear-gradient(to bottom right, white, #fff9e6);
+            border-top-color: var(--vision-orange);
+        }
+
+        .vision .highlight-title::before {
+            color: var(--vision-orange);
+        }
+
+        .values {
+            background: linear-gradient(to bottom right, white, var(--light-green));
+            border-top-color: var(--sustainability-green);
+        }
+
+        .values-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .values-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .values-list li:hover {
+            background-color: rgba(255, 204, 0, 0.1);
+            padding-left: 10px;
+            border-radius: 5px;
+        }
+
+        .values-list i {
+            color: var(--growth-golden);
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--trust-blue), var(--sustainability-green));
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 5px solid var(--growth-golden);
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sustainability-green), var(--growth-golden), var(--trust-blue));
+        }
+
+        .footer-text {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .section-b {
+                width: 200px;
+            }
+            
+            .main-content {
+                margin-left: 200px;
+                max-width: calc(100% - 200px);
+            }
+            
+            .hero-headline {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-b {
+                position: relative;
+                width: 100%;
+                height: auto;
+                top: 0;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                max-width: 100%;
+                padding: 20px;
+            }
+            
+            .section-a {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .section-a h1 {
+                margin: 20px 0;
+                font-size: 1.8rem;
+            }
+            
+            .hero-headline {
+                font-size: 2rem;
+            }
+            
+            .section-c {
+                padding: 60px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-headline {
+                font-size: 1.8rem;
+            }
+            
+            .hero-subheadline {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+   </style>
+</head>
+<body>
+    <!-- Section A: Header with Logo and Title -->
+    <header class="section-a">
+            <div class="logo-img">
+            <img src="zanhklogo.jpg" alt="ZAN HK Investment logo">
+        </div>
+        <h1>ZAN HK INVESTMENT</h1>
+        <div style="width: 70px;"></div> <!-- Spacer for balance -->
+    </header>
+
+    <!-- Section B: Sidebar Navigation -->
+    <nav class="section-b">
+        <ul class="sidebar-menu">
+            <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="agribusiness.html"><i class="fas fa-seedling"></i> Our Agribusiness</a></li>
+            <li><a href="impact.html"><i class="fas fa-leaf"></i> Impact & Sustainability</a></li>
+            <li><a href="partnership.html"><i class="fas fa-handshake"></i> Partnership Model</a></li>
+            <li><a href="project.html"><i class="fas fa-project-diagram"></i> Projects & Phases</a></li>
+            <li><a href="opportunity.html"><i class="fas fa-hand-holding-usd"></i> Opportunities & Funding</a></li>
+            <li><a href="news.html"><i class="fas fa-newspaper"></i> News & Updates</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i>Contacts</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Section C: Hero Section -->
+        <section class="section-c" id="hero">
+            <h1 class="hero-headline">Youth-Led Pineapple Agribusiness for Sustainable Growth in Zanzibar</h1>
+            <p class="hero-subheadline">Empowering young farmers with sustainable pineapple cultivation techniques to drive economic growth, food security, and environmental stewardship in Zanzibar.</p>
+            <a href="opportunity.html" class="cta-button">Join Our Initiative</a>
+        </section>
+
+        <!-- Section D: About Us -->
+        <section class="section-d" id="about">
+            <h2 class="section-title">About Us</h2>
+            
+            <div class="about-container">
+                <div class="about-content">
+                    <p class="about-text">We are a youth-led agricultural initiative focused on transforming pineapple farming in Zanzibar through sustainable practices, modern technology, and community empowerment. Our vision is to create a thriving agribusiness ecosystem that benefits both people and the planet.</p>
+                    
+                    <div class="highlight-box">
+                        <h3 class="highlight-title">Why Zanzibar?</h3>
+                        <p>Zanzibar's unique tropical climate, fertile soil, and coastal ecosystems create ideal conditions for pineapple cultivation. By focusing on sustainable farming methods, we can harness these natural advantages while preserving the island's delicate environmental balance for future generations.</p>
+                    </div>
+                    
+                    <p class="about-text">Our initiative combines traditional farming knowledge with innovative agricultural techniques to increase yield, improve quality, and ensure fair market access for young farmers. We believe that sustainable agriculture is the key to Zanzibar's economic future.</p>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://thumbs.dreamstime.com/b/pineapple-farm-sriracha-chonburi-thailand-56972919.jpg" alt="Youth working in pineapple farm in Zanzibar">
+                </div>
+            </div>
+
+            <!-- Core Focus Areas -->
+            <div class="core-focus">
+                <h3 class="section-title" style="font-size: 2rem;">Our Core Focus Areas</h3>
+                
+                <div class="icons-grid">
+                    <div class="icon-item">
+                        <div class="icon-circle">
+                            <i class="fas fa-tractor"></i>
+                        </div>
+                        <h4 class="icon-title">Sustainable Farming</h4>
+                        <p>Implementing eco-friendly cultivation techniques that preserve soil health and biodiversity.</p>
+                    </div>
+                    
+                    <div class="icon-item">
+                        <div class="icon-circle">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4 class="icon-title">Youth Training</h4>
+                        <p>Providing comprehensive agricultural education and hands-on training for young farmers.</p>
+                    </div>
+                    
+                    <div class="icon-item">
+                        <div class="icon-circle">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="icon-title">Market Access</h4>
+                        <p>Creating direct market linkages and value-added products to increase farmers' income.</p>
+                    </div>
+                    
+                    <div class="icon-item">
+                        <div class="icon-circle">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h4 class="icon-title">Circular Economy</h4>
+                        <p>Developing waste-to-resource systems that minimize environmental impact.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission, Vision and Values -->
+            <div class="mission-vision-values">
+                <div class="mission">
+                    <h3 class="highlight-title">Our Mission</h3>
+                    <p>To empower Zanzibar's youth through sustainable pineapple agribusiness, creating economic opportunities while preserving the island's natural resources for future generations.</p>
+                    
+                    <div style="margin-top: 30px;">
+                        <a href="opportunity.html" class="cta-button" style="font-size: 1rem; padding: 12px 30px;">Support Our Mission</a>
+                    </div>
+                </div>
+                
+                <div class="vision">
+                    <h3 class="highlight-title">Our Vision</h3>
+                    <p>To become a leading model of sustainable and youth-led agribusiness in East Africa, where thriving pineapple farms drive economic growth, food security, and environmental conservation in Zanzibar.</p>
+                    <p style="margin-top: 20px; font-style: italic;">"Growing prosperity through sustainable agriculture - one pineapple at a time."</p>
+                    
+                    <div style="margin-top: 30px;">
+                        <a href="opportunity.html" class="cta-button" style="font-size: 1rem; padding: 12px 30px; background: linear-gradient(45deg, var(--vision-orange), #ffb347);">Explore Our Vision</a>
+                    </div>
+                </div>
+                
+                <div class="values">
+                    <h3 class="highlight-title">Core Values</h3>
+                    <ul class="values-list">
+                        <li><i class="fas fa-check-circle"></i> Sustainability in all operations</li>
+                        <li><i class="fas fa-check-circle"></i> Youth empowerment and inclusion</li>
+                        <li><i class="fas fa-check-circle"></i> Community-centered development</li>
+                        <li><i class="fas fa-check-circle"></i> Environmental stewardship</li>
+                        <li><i class="fas fa-check-circle"></i> Innovation and adaptability</li>
+                        <li><i class="fas fa-check-circle"></i> Transparency and accountability</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+      
+    </main>
+
+    <footer>
+        <p>© 2026 Youth-Led Pineapple Agribusiness Initiative - Zanzibar</p>
+        <p class="footer-text">Promoting sustainable agriculture and youth empowerment in Zanzibar.</p>
+    </footer>
+
+    <script>
+        // Simple script to highlight active menu item
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuItems = document.querySelectorAll('.sidebar-menu a');
+            
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Remove active class from all items
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

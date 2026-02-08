@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partnership ZAN HK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --green: #2E7D32;
+            --golden-yellow: #FFB300;
+            --deep-blue: #1565C0;
+            --light-green: #E8F5E9;
+            --light-gold: #FFF8E1;
+            --light-blue: #E3F2FD;
+            --sustainability-green: #2d5a27;
+            --growth-golden: #ffcc00;
+            --trust-blue: #1a365d;
+            --accent-blue: #2c5282;
+            --light-green-bg: #e9f5e7;
+            --light-blue-bg: #ebf8ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas: 
+                "header header"
+                "sidebar main"
+                "footer footer";
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Section A: Header with logo and title */
+        .section-a {
+            grid-area: header;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 5px solid var(--growth-golden);
+            position: relative;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid var(--growth-golden);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 1px;
+        }
+
+        .section-a h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--sustainability-green), var(--trust-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            flex-grow: 1;
+            margin: 0 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Section B: Sidebar Navigation */
+        .section-b {
+            grid-area: sidebar;
+            background: linear-gradient(to bottom, var(--trust-blue), var(--sustainability-green));
+            color: white;
+            padding: 30px 0;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+            height: calc(100vh - 140px);
+            position: sticky;
+            top: 140px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-menu a::before {
+            content: '';
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .sidebar-menu a:hover::before {
+            left: 100%;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(255, 204, 0, 0.15);
+            border-left: 5px solid var(--growth-golden);
+            padding-left: 25px;
+            color: var(--growth-golden);
+        }
+
+        .sidebar-menu i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            color: var(--growth-golden);
+        }
+        
+        /* Main content area */
+        main {
+            grid-area: main;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Page Header from second document */
+        header {
+            background: linear-gradient(to right, var(--green), var(--deep-blue));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTI1IDVhMjAgMjAgMCAwIDAtMjAgMjAgMjAgMjAgMCAwIDAgMjAgMjAgMjAgMjAgMCAwIDAgMjAtMjAgMjAgMjAgMCAwIDAtMjAtMjB6bTAgMzBhMTAgMTAgMCAwIDEgMC0yMCAxMCAxMCAwIDAgMSAwIDIweiIvPjwvc3ZnPg==');
+            background-size: 80px;
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .pineapple-icon {
+            color: var(--golden-yellow);
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-c {
+            background-color: var(--light-green);
+        }
+        
+        .section-d {
+            background-color: var(--light-gold);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--deep-blue);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--golden-yellow);
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .text-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .visual-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .model-diagram {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .center-circle {
+            width: 120px;
+            height: 120px;
+            background-color: var(--green);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .model-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .model-item {
+            width: 45%;
+            background-color: var(--light-blue);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--deep-blue);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .model-item:nth-child(2) {
+            background-color: var(--light-green);
+        }
+        
+        .model-item:nth-child(3) {
+            background-color: var(--light-gold);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--deep-blue);
+            margin-bottom: 20px;
+        }
+        
+        .benefit-card:nth-child(2) .benefit-icon {
+            color: var(--green);
+        }
+        
+        .benefit-card:nth-child(3) .benefit-icon {
+            color: var(--golden-yellow);
+        }
+        
+        .benefit-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--deep-blue);
+        }
+        
+        /* Updated Footer - matches previous design */
+        footer {
+            grid-area: footer;
+            background: linear-gradient(to right, var(--trust-blue), var(--sustainability-green));
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 5px solid var(--growth-golden);
+            position: relative;
+            width: 100%;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sustainability-green), var(--growth-golden), var(--trust-blue));
+        }
+
+        .footer-text {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            body {
+                grid-template-columns: 200px 1fr;
+            }
+            
+            .section-b {
+                width: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "header"
+                    "sidebar"
+                    "main"
+                    "footer";
+            }
+            
+            .section-a {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .section-a h1 {
+                margin: 20px 0;
+                font-size: 1.8rem;
+            }
+            
+            .section-b {
+                position: static;
+                width: 100%;
+                height: auto;
+                top: 0;
+                margin-bottom: 20px;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0;
+            }
+            
+            .sidebar-menu li {
+                flex: 1 0 auto;
+                margin: 0;
+            }
+            
+            .sidebar-menu a {
+                padding: 10px 15px;
+                justify-content: center;
+            }
+            
+            .sidebar-menu a:hover, .sidebar-menu a.active {
+                border-left: none;
+                border-bottom: 3px solid var(--growth-golden);
+                padding-left: 15px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .model-item {
+                width: 100%;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-a h1 {
+                font-size: 1.5rem;
+            }
+            
+            .sidebar-menu {
+                flex-direction: column;
+            }
+            
+            .sidebar-menu li {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Section A: Header with Logo and Title -->
+    <header class="section-a">
+        <div class="logo-img">
+            <img src="zanhklogo.jpg" alt="ZAN HK Investment logo">
+        </div>
+        <h1>ZAN HK INVESTMENT</h1>
+        <div style="width: 70px;"></div> <!-- Spacer for balance -->
+    </header>
+
+    <!-- Section B: Sidebar Navigation -->
+    <nav class="section-b">
+        <ul class="sidebar-menu">
+           <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="agribusiness.html"><i class="fas fa-seedling"></i> Our Agribusiness</a></li>
+            <li><a href="impact.html"><i class="fas fa-leaf"></i> Impact & Sustainability</a></li>
+            <li><a href="partnership.html"><i class="fas fa-handshake"></i> Partnership Model</a></li>
+            <li><a href="project.html"><i class="fas fa-project-diagram"></i> Projects & Phases</a></li>
+            <li><a href="opportunity.html"><i class="fas fa-hand-holding-usd"></i> Opportunities & Funding</a></li>
+            <li><a href="news.html"><i class="fas fa-newspaper"></i> News & Updates</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i>Contacts</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Page Header -->
+        <header>
+            <div class="header-bg"></div>
+            <div class="container header-content">
+                <h1>Partnership model</h1>
+                <p class="subtitle">Sustainable Growth in Zanzibar through Flexible Partnerships</p>
+            </div>
+        </header>
+        
+        <!-- Section C: Partnership Approach -->
+        <section class="section-c">
+            <div class="container">
+                <h2 class="section-title">Our Partnership Approach</h2>
+                <div class="content-wrapper">
+                    <div class="text-content">
+                        <h3>Flexible Partnership Model for Sustainable Growth</h3>
+                        <p>We operate through a dynamic and inclusive partnership model that brings together diverse stakeholders committed to sustainable agricultural development in Zanzibar.</p>
+                        <p>Our approach recognizes that lasting change requires collaboration across sectors and generations. By creating strategic alliances between youth groups, smallholder farmers, government institutions, and private sector actors, we build resilient value chains that benefit all participants.</p>
+                        <p>The model is designed to be flexible and adaptive to local contexts, ensuring that partnerships remain responsive to changing market conditions, environmental factors, and community needs. This adaptability is key to creating sustainable agricultural systems that can withstand challenges and capitalize on opportunities.</p>
+                        <p>At the heart of our approach is youth leadership - empowering young people to drive innovation, manage operations, and shape the future of pineapple agribusiness in Zanzibar.</p>
+                    </div>
+                    <div class="visual-content">
+                        <div class="model-diagram">
+                            <div class="center-circle">Youth-Led Pineapple Agribusiness</div>
+                            <div class="model-items">
+                                <div class="model-item">
+                                    <i class="fas fa-users"></i>
+                                    <h4>Youth Groups</h4>
+                                    <p>Driving innovation & leadership</p>
+                                </div>
+                                <div class="model-item">
+                                    <i class="fas fa-seedling"></i>
+                                    <h4>Smallholder Farmers</h4>
+                                    <p>Providing expertise & land</p>
+                                </div>
+                                <div class="model-item">
+                                    <i class="fas fa-landmark"></i>
+                                    <h4>Government Institutions</h4>
+                                    <p>Policy support & infrastructure</p>
+                                </div>
+                                <div class="model-item">
+                                    <i class="fas fa-industry"></i>
+                                    <h4>Private Sector</h4>
+                                    <p>Market access & investment</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section D: Benefits of Partnership -->
+        <section class="section-d">
+            <div class="container">
+                <h2 class="section-title">Benefits of Partnership</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3 class="benefit-title">Shared Risk & Shared Growth</h3>
+                        <p>Our partnership model distributes both risks and rewards across all stakeholders. This collective approach ensures that challenges are addressed collaboratively and successes are celebrated collectively.</p>
+                        <p>Financial risks are mitigated through pooled resources, while market risks are reduced through diversified networks and shared market intelligence.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3 class="benefit-title">Youth Capacity Building</h3>
+                        <p>We invest in the next generation of agricultural leaders through comprehensive training programs in sustainable farming practices, business management, and digital technologies.</p>
+                        <p>Youth participants gain practical experience, leadership skills, and entrepreneurial competencies that prepare them for long-term success in agribusiness and beyond.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h3 class="benefit-title">Sustainable Supply Chains</h3>
+                        <p>Our partnerships create transparent, ethical, and environmentally responsible supply chains from farm to market.</p>
+                        <p>By implementing sustainable agricultural practices and fair trade principles, we ensure that pineapple production benefits local communities while protecting Zanzibar's unique ecosystems for future generations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Updated Footer -->
+    <footer>
+        <p>© 2026 Youth-Led Pineapple Agribusiness Initiative - Zanzibar</p>
+        <p class="footer-text">Promoting sustainable agriculture and youth empowerment in Zanzibar.</p>
+    </footer>
+    
+    <script>
+        // Simple animation for benefit cards on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const benefitCards = document.querySelectorAll('.benefit-card');
+            const menuItems = document.querySelectorAll('.sidebar-menu a');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            benefitCards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Simple script to highlight active menu item
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Remove active class from all items
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                });
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

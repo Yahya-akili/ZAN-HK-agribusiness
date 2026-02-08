@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects ZAN HK</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-green: #2E7D32;
+            --color-golden: #FFB300;
+            --color-deep-blue: #0D47A1;
+            --color-light-green: #E8F5E9;
+            --color-light-gold: #FFF8E1;
+            --color-light-blue: #E3F2FD;
+            --color-white: #FFFFFF;
+            --color-text: #333333;
+            --sustainability-green: #2d5a27;
+            --growth-golden: #ffcc00;
+            --trust-blue: #1a365d;
+            --accent-blue: #2c5282;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: #f9f9f9;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas: 
+                "header header"
+                "sidebar main"
+                "footer footer";
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--color-deep-blue);
+        }
+        
+        /* Section A: Header with logo and title */
+        .section-a {
+            grid-area: header;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 5px solid var(--growth-golden);
+            position: relative;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid var(--growth-golden);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 1px;
+        }
+
+        .section-a h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--sustainability-green), var(--trust-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            flex-grow: 1;
+            margin: 0 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Section B: Sidebar Navigation */
+        .section-b {
+            grid-area: sidebar;
+            background: linear-gradient(to bottom, var(--trust-blue), var(--sustainability-green));
+            color: white;
+            padding: 30px 0;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+            height: calc(100vh - 140px);
+            position: sticky;
+            top: 140px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-menu a::before {
+            content: '';
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .sidebar-menu a:hover::before {
+            left: 100%;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(255, 204, 0, 0.15);
+            border-left: 5px solid var(--growth-golden);
+            padding-left: 25px;
+            color: var(--growth-golden);
+        }
+
+        .sidebar-menu i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            color: var(--growth-golden);
+        }
+        
+        /* Main content area */
+        main {
+            grid-area: main;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Page Header from second document */
+        .page-header {
+            background: linear-gradient(to right, var(--color-green), var(--color-deep-blue));
+            color: var(--color-white);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 5px solid var(--color-golden);
+            margin-bottom: 40px;
+        }
+        
+        .page-header h1 {
+            color: var(--color-white);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .phase-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .phase-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            background: var(--color-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .phase-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .phase-header {
+            padding: 1.5rem;
+            color: var(--color-white);
+            text-align: center;
+        }
+        
+        .phase-c .phase-header {
+            background-color: var(--color-green);
+        }
+        
+        .phase-d .phase-header {
+            background-color: var(--color-deep-blue);
+        }
+        
+        .phase-e .phase-header {
+            background-color: var(--color-golden);
+        }
+        
+        .phase-header h2 {
+            color: var(--color-white);
+            font-size: 1.8rem;
+        }
+        
+        .phase-subtitle {
+            font-style: italic;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .phase-content {
+            padding: 1.5rem;
+        }
+        
+        .phase-content h3 {
+            color: var(--color-green);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .phase-c .phase-content h3 {
+            color: var(--color-green);
+        }
+        
+        .phase-d .phase-content h3 {
+            color: var(--color-deep-blue);
+        }
+        
+        .phase-e .phase-content h3 {
+            color: var(--color-golden);
+        }
+        
+        .phase-content ul {
+            padding-left: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .phase-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem auto;
+            position: relative;
+            max-width: 1000px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--color-golden);
+            z-index: 1;
+        }
+        
+        .timeline-phase {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 30%;
+        }
+        
+        .timeline-phase .phase-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--color-white);
+            border: 4px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .phase-c-icon {
+            border-color: var(--color-green) !important;
+            color: var(--color-green);
+        }
+        
+        .phase-d-icon {
+            border-color: var(--color-deep-blue) !important;
+            color: var(--color-deep-blue);
+        }
+        
+        .phase-e-icon {
+            border-color: var(--color-golden) !important;
+            color: var(--color-golden);
+        }
+        
+        .timeline-phase h4 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-phase p {
+            font-size: 0.9rem;
+        }
+        
+        .vision-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background-color: var(--color-light-green);
+            border-radius: 10px;
+        }
+        
+        .vision-section h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .vision-section p {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Updated Footer - matches second document */
+        footer {
+            grid-area: footer;
+            background: linear-gradient(to right, var(--trust-blue), var(--sustainability-green));
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 5px solid var(--growth-golden);
+            position: relative;
+            width: 100%;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sustainability-green), var(--growth-golden), var(--trust-blue));
+        }
+
+        .footer-text {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 1024px) {
+            body {
+                grid-template-columns: 200px 1fr;
+            }
+            
+            .section-b {
+                width: 200px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "header"
+                    "sidebar"
+                    "main"
+                    "footer";
+            }
+            
+            .section-a {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .section-a h1 {
+                margin: 20px 0;
+                font-size: 1.8rem;
+            }
+            
+            .section-b {
+                position: static;
+                width: 100%;
+                height: auto;
+                top: 0;
+                margin-bottom: 20px;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0;
+            }
+            
+            .sidebar-menu li {
+                flex: 1 0 auto;
+                margin: 0;
+            }
+            
+            .sidebar-menu a {
+                padding: 10px 15px;
+                justify-content: center;
+            }
+            
+            .sidebar-menu a:hover, .sidebar-menu a.active {
+                border-left: none;
+                border-bottom: 3px solid var(--growth-golden);
+                padding-left: 15px;
+            }
+            
+            .phase-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .phase-card {
+                max-width: 100%;
+            }
+            
+            .timeline {
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+            }
+            
+            .timeline::before {
+                display: none;
+            }
+            
+            .timeline-phase {
+                width: 100%;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .section-a h1 {
+                font-size: 1.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .sidebar-menu {
+                flex-direction: column;
+            }
+            
+            .sidebar-menu li {
+                width: 100%;
+            }
+            
+            .phase-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Section A: Header with Logo and Title -->
+    <header class="section-a">
+        <div class="logo-img">
+            <img src="zanhklogo.jpg" alt="ZAN HK Investment logo">
+        </div>
+        <h1>ZAN HK INVESTMENT</h1>
+        <div style="width: 70px;"></div> <!-- Spacer for balance -->
+    </header>
+
+    <!-- Section B: Sidebar Navigation -->
+    <nav class="section-b">
+        <ul class="sidebar-menu">
+            <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="agribusiness.html"><i class="fas fa-seedling"></i> Our Agribusiness</a></li>
+            <li><a href="impact.html"><i class="fas fa-leaf"></i> Impact & Sustainability</a></li>
+            <li><a href="partnership.html"><i class="fas fa-handshake"></i> Partnership Model</a></li>
+            <li><a href="project.html"><i class="fas fa-project-diagram"></i> Projects & Phases</a></li>
+            <li><a href="opportunity.html"><i class="fas fa-hand-holding-usd"></i> Opportunities & Funding</a></li>
+            <li><a href="news.html"><i class="fas fa-newspaper"></i> News & Updates</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i>Contacts</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Page Header -->
+        <header class="page-header">
+            <div class="container">
+                <h1>Project and Phases</h1>
+                <p>A comprehensive roadmap for sustainable growth through pineapple farming, value chain development, and investment diversification</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <section class="timeline">
+                <div class="timeline-phase">
+                    <div class="phase-icon phase-c-icon">1</div>
+                    <h4>Phase 1: Foundation</h4>
+                    <p>Years 1-4: Farming & Supply</p>
+                </div>
+                <div class="timeline-phase">
+                    <div class="phase-icon phase-d-icon">2</div>
+                    <h4>Phase 2: Value Chain</h4>
+                    <p>Years 5-7: Processing & Marketing</p>
+                </div>
+                <div class="timeline-phase">
+                    <div class="phase-icon phase-e-icon">3</div>
+                    <h4>Phase 3: Diversification</h4>
+                    <p>Years 8-10: Real Estate Investment</p>
+                </div>
+            </section>
+            
+            <div class="phase-container">
+                <!-- Section C: Phase 1 -->
+                <section class="phase-card phase-c">
+                    <div class="phase-header">
+                        <h2>Phase 1: Foundation</h2>
+                        <p class="phase-subtitle">Youth-Led Pineapple Agribusiness Foundation (Years 1-4)</p>
+                    </div>
+                    <div class="phase-content">
+                        <h3>Pineapple Farming, Aggregation & Supply</h3>
+                        <ul>
+                            <li><strong>Year 1:</strong> Land acquisition and preparation, training youth farmers in sustainable pineapple cultivation techniques</li>
+                            <li><strong>Year 2:</strong> Establishment of 50-acre pineapple farm with drip irrigation system</li>
+                            <li><strong>Year 3:</strong> Expansion to 150 acres, formation of youth cooperative for collective bargaining</li>
+                            <li><strong>Year 4:</strong> Development of aggregation centers for quality control and standardized supply chain</li>
+                            <li>Implementation of organic certification processes</li>
+                            <li>Establishment of supply agreements with local and regional markets</li>
+                            <li>Training of 200+ youth in agribusiness management</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <!-- Section D: Phase 2 -->
+                <section class="phase-card phase-d">
+                    <div class="phase-header">
+                        <h2>Phase 2: Value Chain</h2>
+                        <p class="phase-subtitle">Agribusiness Value Chain Development (Years 5-7)</p>
+                    </div>
+                    <div class="phase-content">
+                        <h3>Processing, Marketing & Export Expansion</h3>
+                        <ul>
+                            <li><strong>Year 5:</strong> Construction of pineapple processing facility for juice, dried slices, and jam</li>
+                            <li><strong>Year 6:</strong> Brand development and packaging for "Zanzibar Gold" pineapple products</li>
+                            <li><strong>Year 7:</strong> Export market penetration in East African Community and European markets</li>
+                            <li>Value-added product development (pineapple vinegar, cosmetics)</li>
+                            <li>Implementation of blockchain technology for supply chain transparency</li>
+                            <li>Establishment of agro-tourism program showcasing pineapple farming</li>
+                            <li>Development of youth-led marketing cooperative for direct-to-consumer sales</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <!-- Section E: Phase 3 -->
+                <section class="phase-card phase-e">
+                    <div class="phase-header">
+                        <h2>Phase 3: Diversification</h2>
+                        <p class="phase-subtitle">Real Estate Investment Diversification (Years 8-10)</p>
+                    </div>
+                    <div class="phase-content">
+                        <h3>Sustainable Growth & Community Development</h3>
+                        <ul>
+                            <li><strong>Year 8:</strong> Establishment of agribusiness investment fund using profits from pineapple operations</li>
+                            <li><strong>Year 9:</strong> Development of affordable housing for youth farmers and their families</li>
+                            <li><strong>Year 10:</strong> Construction of mixed-use commercial properties in Zanzibar's growing urban centers</li>
+                            <li>Creation of "Green Living" sustainable housing communities</li>
+                            <li>Investment in renewable energy projects to power farming and processing operations</li>
+                            <li>Development of community centers with training facilities for continuing education</li>
+                            <li>Establishment of permanent youth-led cooperative ownership structure</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+            
+            <section class="vision-section">
+                <h2>Sustainable Growth Vision</h2>
+                <p>This 10-year initiative aims to empower Zanzibar's youth through pineapple agribusiness, creating sustainable livelihoods while reinvesting profits into community development and strategic real estate investments. The program emphasizes environmental stewardship, cooperative ownership, and long-term wealth generation for participating youth and their communities.</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Updated Footer - matches second document -->
+    <footer>
+        <p>© 2026 Youth-Led Pineapple Agribusiness Initiative - Zanzibar</p>
+        <p class="footer-text">Promoting sustainable agriculture and youth empowerment in Zanzibar.</p>
+    </footer>
+    
+    <script>
+        // Simple animation for phase cards when they come into view
+        document.addEventListener('DOMContentLoaded', function() {
+            const phaseCards = document.querySelectorAll('.phase-card');
+            const menuItems = document.querySelectorAll('.sidebar-menu a');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            phaseCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Simple script to highlight active menu item
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Remove active class from all items
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                });
+            });
+            
+            // Set current page as active
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            menuItems.forEach(item => {
+                const href = item.getAttribute('href');
+                if (href === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

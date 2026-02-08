@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agribusiness ZAN HK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-primary: #2e7d32;
+            --green-light: #4caf50;
+            --green-dark: #1b5e20;
+            --golden-yellow: #ffb300;
+            --golden-light: #ffca28;
+            --deep-blue: #0d47a1;
+            --blue-light: #1976d2;
+            --white: #ffffff;
+            --gray-light: #f5f5f5;
+            --gray-medium: #e0e0e0;
+            --text-dark: #333333;
+            
+            --sustainability-green: #2d5a27;
+            --growth-golden: #ffcc00;
+            --trust-blue: #1a365d;
+            --accent-blue: #2c5282;
+            --light-green: #e9f5e7;
+            --light-blue: #ebf8ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--gray-light);
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas: 
+                "header header"
+                "sidebar main"
+                "footer footer";
+            min-height: 100vh;
+        }
+        
+        /* Section A: Header with Logo and Title - Updated to match second document */
+        .section-a {
+            grid-area: header;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 5px solid var(--growth-golden);
+            position: relative;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid var(--growth-golden);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 1px;
+        }
+        
+        .section-a h1 {
+            font-family: 'Arial Black', 'Arial Bold', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--sustainability-green), var(--trust-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            flex-grow: 1;
+            margin: 0 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Section B: Sidebar Navigation - Updated to match second document */
+        .section-b {
+            grid-area: sidebar;
+            background: linear-gradient(to bottom, var(--trust-blue), var(--sustainability-green));
+            color: white;
+            padding: 30px 0;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+            height: calc(100vh - 140px);
+            position: sticky;
+            top: 140px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sidebar-menu a::before {
+            content: '';
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .sidebar-menu a:hover::before {
+            left: 100%;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(255, 204, 0, 0.15);
+            border-left: 5px solid var(--growth-golden);
+            padding-left: 25px;
+            color: var(--growth-golden);
+        }
+        
+        .sidebar-menu i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            color: var(--growth-golden);
+        }
+        
+        /* Main content area */
+        main {
+            grid-area: main;
+            padding: 2rem;
+            overflow-y: auto;
+            background-color: var(--white);
+        }
+        
+        .page-section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            background-color: var(--white);
+            border-top: 5px solid;
+        }
+        
+        .section-c { border-top-color: var(--green-primary); }
+        .section-d { border-top-color: var(--deep-blue); }
+        .section-e { border-top-color: var(--golden-yellow); }
+        .section-f { border-top-color: var(--green-light); }
+        .section-g { border-top-color: var(--blue-light); }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--green-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .section-title i {
+            color: var(--green-primary);
+            background-color: rgba(46, 125, 50, 0.1);
+            padding: 0.8rem;
+            border-radius: 50%;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .info-card {
+            background-color: var(--gray-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 5px solid;
+            transition: transform 0.3s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-1 { border-left-color: var(--green-primary); }
+        .card-2 { border-left-color: var(--deep-blue); }
+        .card-3 { border-left-color: var(--golden-yellow); }
+        
+        .info-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--green-dark);
+        }
+        
+        .info-card p {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .highlight {
+            color: var(--green-dark);
+            background-color: rgba(241, 179, 32, 0.1);
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--golden-yellow);
+            margin-top: 1rem;
+        }
+        
+        .market-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .market-item {
+            background-color: var(--green-light);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .market-item:nth-child(2) {
+            background-color: var(--golden-yellow);
+        }
+        
+        .market-item:nth-child(3) {
+            background-color: var(--blue-light);
+        }
+        
+        /* Footer - Updated to match second document */
+        footer {
+            grid-area: footer;
+            background: linear-gradient(to right, var(--trust-blue), var(--sustainability-green));
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 5px solid var(--growth-golden);
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--sustainability-green), var(--growth-golden), var(--trust-blue));
+        }
+        
+        .footer-text {
+            opacity: 0.9;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            body {
+                grid-template-columns: 200px 1fr;
+            }
+            
+            .section-b {
+                width: 200px;
+            }
+            
+            .section-a h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "header"
+                    "sidebar"
+                    "main"
+                    "footer";
+            }
+            
+            .section-a {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            
+            .section-a h1 {
+                margin: 20px 0;
+                font-size: 1.8rem;
+            }
+            
+            .section-b {
+                position: static;
+                width: 100%;
+                height: auto;
+                top: 0;
+                margin-bottom: 20px;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0;
+            }
+            
+            .sidebar-menu li {
+                flex: 1 0 auto;
+                margin: 0;
+            }
+            
+            .sidebar-menu a {
+                padding: 10px 15px;
+                justify-content: center;
+            }
+            
+            .sidebar-menu a:hover, .sidebar-menu a.active {
+                border-left: none;
+                border-bottom: 3px solid var(--growth-golden);
+                padding-left: 15px;
+            }
+            
+            main {
+                padding: 1rem;
+            }
+            
+            .page-section {
+                padding: 1.5rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .section-a h1 {
+                font-size: 1.5rem;
+            }
+            
+            .sidebar-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .sidebar-menu li {
+                width: 90%;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Section A: Header with Logo and Title - Updated -->
+    <header class="section-a">
+        <div class="logo-img">
+            <img src="zanhklogo.jpg" alt="ZAN HK Investment logo">
+        </div>
+        <h1>ZAN HK INVESTMENT</h1>
+        <div style="width: 70px;"></div> <!-- Spacer for balance -->
+    </header>
+
+    <!-- Section B: Sidebar Navigation - Updated -->
+    <nav class="section-b">
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="agribusiness.html" class="active"><i class="fas fa-seedling"></i> Our Agribusiness</a></li>
+            <li><a href="impact.html"><i class="fas fa-leaf"></i> Impact & Sustainability</a></li>
+            <li><a href="partnership.html"><i class="fas fa-handshake"></i> Partnership Model</a></li>
+            <li><a href="project.html"><i class="fas fa-project-diagram"></i> Projects & Phases</a></li>
+            <li><a href="opportunity.html"><i class="fas fa-hand-holding-usd"></i> Opportunities & Funding</a></li>
+            <li><a href="news.html"><i class="fas fa-newspaper"></i> News & Updates</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Section C: Our Agribusiness (Pineapple Farming) -->
+        <section id="our-agribusiness" class="page-section section-c">
+            <h2 class="section-title"><i class="fas fa-seedling"></i> Our Agribusiness</h2>
+            <p>ZAN HK Investment specializes in sustainable pineapple farming in Zanzibar, combining our own farm operations with partner farms to maximize production and community impact.</p>
+            
+            <div class="content-grid">
+                <div class="info-card card-1">
+                    <h3>Own Farm Operations</h3>
+                    <p>We operate a 50-acre pineapple farm using modern, sustainable agricultural practices. Our farm serves as a model for efficient pineapple cultivation and a training center for local farmers.</p>
+                    <p>Key features include drip irrigation systems, organic fertilization, and integrated pest management to ensure high-quality pineapple yield while protecting the environment.</p>
+                    <div class="highlight">
+                        <strong>Annual Production:</strong> 200+ tons of premium pineapples
+                    </div>
+                </div>
+                
+                <div class="info-card card-2">
+                    <h3>Partner Farms Network</h3>
+                    <p>We collaborate with over 30 local farmers across Zanzibar, providing them with training, seedlings, and technical support to grow pineapples using sustainable methods.</p>
+                    <p>Our partnership model ensures consistent quality while empowering local farmers with stable income opportunities.</p>
+                    <div class="highlight">
+                        <strong>Network Size:</strong> 30+ partner farms covering 120+ acres
+                    </div>
+                </div>
+                
+                <div class="info-card card-3">
+                    <h3>Sustainable Practices</h3>
+                    <p>All our farming operations emphasize environmental sustainability through water conservation, soil health management, and biodiversity preservation.</p>
+                    <p>We're committed to organic farming principles and reducing our carbon footprint throughout the production chain.</p>
+                    <div class="highlight">
+                        <strong>Certification:</strong> In process of obtaining organic certification
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section D: Aggregation -->
+        <section id="aggregation" class="page-section section-d">
+            <h2 class="section-title"><i class="fas fa-boxes"></i> Aggregation</h2>
+            <p>We aggregate pineapples from our own farm and partner farms to ensure consistent quality, volume, and timely delivery to our markets.</p>
+            
+            <div class="content-grid">
+                <div class="info-card card-1">
+                    <h3>Collection Centers</h3>
+                    <p>We operate three collection centers across Zanzibar where partner farmers bring their harvested pineapples for quality assessment, grading, and initial processing.</p>
+                    <p>Centers are strategically located to minimize transportation time and maintain fruit freshness.</p>
+                </div>
+                
+                <div class="info-card card-2">
+                    <h3>Quality Control</h3>
+                    <p>Every pineapple undergoes rigorous quality checks based on size, ripeness, and appearance to meet our premium standards.</p>
+                    <p>Our trained staff ensure only the best quality fruits proceed to packaging and distribution.</p>
+                </div>
+                
+                <div class="info-card card-3">
+                    <h3>Storage & Ripening</h3>
+                    <p>We utilize temperature-controlled storage facilities to manage pineapple ripening and extend shelf life while maintaining optimal taste and texture.</p>
+                    <p>Advanced monitoring systems ensure ideal conditions for pineapple preservation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section E: Bulk Supply -->
+        <section id="bulk-supply" class="page-section section-e">
+            <h2 class="section-title"><i class="fas fa-truck-loading"></i> Bulk Supply</h2>
+            <p>We provide reliable bulk pineapple supply to meet the demands of various market segments with efficient logistics and distribution networks.</p>
+            
+            <div class="content-grid">
+                <div class="info-card card-1">
+                    <h3>Logistics Network</h3>
+                    <p>Our fleet of refrigerated trucks ensures timely delivery while preserving pineapple quality. We've established efficient routes to minimize transportation time.</p>
+                    <p>Real-time tracking allows us to monitor deliveries and optimize our supply chain.</p>
+                </div>
+                
+                <div class="info-card card-2">
+                    <h3>Packaging Solutions</h3>
+                    <p>We use eco-friendly, ventilated packaging designed specifically for pineapples to prevent damage during transit while allowing proper air circulation.</p>
+                    <p>Packaging sizes range from small cartons for local markets to bulk containers for large wholesalers.</p>
+                </div>
+                
+                <div class="info-card card-3">
+                    <h3>Order Fulfillment</h3>
+                    <p>With our aggregation model, we can fulfill large orders consistently throughout the year, not just during peak harvest seasons.</p>
+                    <p>Advanced planning with partner farms ensures steady supply to meet market demands.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section F: Contract Farming with Youth and Smallholders -->
+        <section id="contract-farming" class="page-section section-f">
+            <h2 class="section-title"><i class="fas fa-handshake"></i> Contract Farming with Youth & Smallholders</h2>
+            <p>Our innovative contract farming model empowers youth and smallholder farmers in Zanzibar through guaranteed markets, training, and fair pricing.</p>
+            
+            <div class="content-grid">
+                <div class="info-card card-1">
+                    <h3>Youth Empowerment Program</h3>
+                    <p>We specifically target young farmers (18-35 years) providing them with land preparation support, quality seedlings, and agricultural training.</p>
+                    <p>The program includes mentorship from experienced farmers and business management education.</p>
+                    <div class="highlight">
+                        <strong>Youth Engagement:</strong> 65% of our partner farmers are under 35
+                    </div>
+                </div>
+                
+                <div class="info-card card-2">
+                    <h3>Smallholder Inclusion</h3>
+                    <p>We work with smallholder farmers with as little as 1 acre of land, helping them optimize pineapple production on limited space.</p>
+                    <p>Our model allows smallholders to earn sustainable income from pineapple farming while diversifying their crop portfolio.</p>
+                </div>
+                
+                <div class="info-card card-3">
+                    <h3>Contract Terms & Benefits</h3>
+                    <p>We offer fixed-price contracts that protect farmers from market fluctuations, along with technical support and access to inputs on credit.</p>
+                    <p>Regular training sessions ensure farmers stay updated on best practices in sustainable pineapple cultivation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section G: Our Markets -->
+        <section id="markets" class="page-section section-g">
+            <h2 class="section-title"><i class="fas fa-store"></i> Our Markets</h2>
+            <p>ZAN HK Investment supplies premium pineapples to diverse markets across Zanzibar and mainland Tanzania, ensuring our produce reaches consumers through multiple channels.</p>
+            
+            <div class="market-list">
+                <div class="market-item">Hotels & Resorts</div>
+                <div class="market-item">Local Markets</div>
+                <div class="market-item">Mainland Tanzania Wholesalers</div>
+                <div class="market-item">Restaurants & Cafes</div>
+                <div class="market-item">Supermarkets</div>
+                <div class="market-item">Export Markets</div>
+            </div>
+            
+            <div class="content-grid" style="margin-top: 2rem;">
+                <div class="info-card card-1">
+                    <h3>Hotels & Resorts</h3>
+                    <p>We supply premium pineapples directly to 40+ hotels and resorts across Zanzibar, providing fresh, locally-sourced fruits for their guests and culinary operations.</p>
+                    <p>Our consistent quality and reliable delivery have made us the preferred supplier for many luxury establishments.</p>
+                </div>
+                
+                <div class="info-card card-2">
+                    <h3>Local Markets</h3>
+                    <p>Through local market vendors and cooperatives, we ensure Zanzibar residents have access to fresh, affordable pineapples while supporting the local economy.</p>
+                    <p>We work with women-led market cooperatives to distribute our pineapples in communities across the islands.</p>
+                </div>
+                
+                <div class="info-card card-3">
+                    <h3>Mainland Tanzania Wholesalers</h3>
+                    <p>We export pineapples to wholesalers in Dar es Salaam, Arusha, and other major cities in mainland Tanzania, expanding our market reach beyond Zanzibar.</p>
+                    <p>Our efficient logistics ensure pineapples reach mainland markets while still at peak freshness.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer - Updated -->
+    <footer>
+        <p>© 2026 Youth-Led Pineapple Agribusiness Initiative - Zanzibar</p>
+        <p class="footer-text">Promoting sustainable agriculture and youth empowerment in Zanzibar.</p>
+    </footer>
+
+    <script>
+        // Simple script for smooth scrolling and active link management
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuItems = document.querySelectorAll('.sidebar-menu a');
+            
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // Remove active class from all items
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    
+                    // Add active class to clicked item
+                    this.classList.add('active');
+                    
+                    // Smooth scrolling for anchor links
+                    const href = this.getAttribute('href');
+                    if(href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetId = href;
+                        
+                        const targetSection = document.querySelector(targetId);
+                        if(targetSection) {
+                            window.scrollTo({
+                                top: targetSection.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Set current page as active
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            menuItems.forEach(item => {
+                const href = item.getAttribute('href');
+                if (href === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
